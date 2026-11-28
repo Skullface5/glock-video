@@ -20,17 +20,17 @@ jobs:
         id: fr
         run: |
           python3 - <<'EOF'
-          import json
+          import json, math, os
           D = json.load(open('src/videos/glock/chapters.json'))['duration']
-          import math
           N = math.ceil(D*30)
           i = int('${{ matrix.chunk }}')
           n = 19
           S = i*N//n
           E = ((i+1)*N//n) - 1 if i < n-1 else N-1
-          print(f"S={S}")
-          print(f"E={E}")
-          print(f"N={N}")
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write(f"S={S}\n")
+              f.write(f"E={E}\n")
+              f.write(f"N={N}\n")
           EOF
       - name: Render chunk
         run: |
