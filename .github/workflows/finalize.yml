@@ -19,12 +19,12 @@ jobs:
           for i in $(seq 0 18); do
             gh run download ${{ inputs.run_id }} -n chunk-$i -D chunks --repo ${GITHUB_REPOSITORY}
           done
-          ls -la chunks/
+          ls -la chunks/ | head -25
           # ensure correct order
           for i in $(seq 0 18); do
-            echo "file 'chunks/chunk-$i/chunk-$i.mp4'"
+            echo "file 'chunks/chunk-$i.mp4'"
           done > concat.txt
-          cat concat.txt
+          wc -l concat.txt
         env:
           GH_TOKEN: ${{ github.token }}
       - name: Concat video chunks (video-only)
